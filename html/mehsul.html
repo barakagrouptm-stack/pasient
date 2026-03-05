@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RuqyaTz | Mehsul</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root { --ink:#081c16; --brand:#0e5c46; --brand2:#1e8a68; --gold:#c6a068; --line:rgba(14,92,70,.22); }
+      body { margin:0; font-family:"Manrope",sans-serif; color:var(--ink); background:radial-gradient(circle at 10% 0%,rgba(198,160,104,.2),transparent 33%),linear-gradient(180deg,#fcfffd,#f3fbf7); }
+      .navbar { backdrop-filter:blur(8px); background:rgba(6,24,18,.84)!important; border-bottom:1px solid rgba(198,160,104,.42); }
+      .navbar-brand { font-family:"Cinzel",serif; letter-spacing:.08em; }
+      .theme-switch-wrap { color:#e6efe9; margin-left:.9rem; }
+      .hero { padding:5.2rem 0 2.6rem; }
+      .panel { border:1px solid var(--line); border-radius:28px; background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(243,251,247,.95)); box-shadow:0 22px 40px rgba(6,24,18,.12); padding:2rem; }
+      .kicker { color:var(--brand2); letter-spacing:.15em; font-size:.8rem; text-transform:uppercase; }
+      h1,h2 { font-family:"Cinzel",serif; }
+      .muted { color:#476258; }
+      .product { border:1px solid var(--line); border-radius:22px; background:linear-gradient(165deg,#fff,#f4faf7); box-shadow:0 16px 30px rgba(6,24,18,.1); transition:.3s ease; overflow:hidden; }
+      .product:hover { transform:translateY(-6px); box-shadow:0 24px 38px rgba(6,24,18,.15); }
+      .product-top { height:130px; background:linear-gradient(135deg,rgba(14,92,70,.12),rgba(198,160,104,.16)); display:grid; place-items:center; }
+      .icon-ball { width:64px; height:64px; border-radius:50%; background:#fff; display:grid; place-items:center; color:var(--brand); font-size:1.55rem; box-shadow:0 10px 24px rgba(6,24,18,.12); }
+      .price { color:var(--brand); font-size:1.2rem; font-weight:700; }
+      .btn-prem { border:1px solid transparent; border-radius:14px; padding:.7rem 1rem; font-weight:700; color:#fff; background:linear-gradient(120deg,var(--brand),var(--brand2)); box-shadow:0 12px 24px rgba(14,92,70,.24); }
+      .btn-prem:hover { border-color:#c0c0c0; box-shadow:0 0 0 2px rgba(192,192,192,.36); }
+      .faq { border:1px solid var(--line); border-radius:16px; background:#fff; }
+      body.dark-mode { --ink:#e5f5ef; --line:rgba(147,197,179,.3); background:radial-gradient(circle at 10% 0%,rgba(198,160,104,.12),transparent 33%),linear-gradient(180deg,#050b09,#07120f); }
+      body.dark-mode .navbar { background:rgba(3,9,7,.92)!important; }
+      body.dark-mode .panel, body.dark-mode .product, body.dark-mode .faq { background:linear-gradient(160deg,rgba(14,28,23,.96),rgba(10,20,16,.96)); }
+      body.dark-mode .muted { color:#c2dcd3; }
+      @media (max-width:767px){
+        .navbar-collapse { padding-top:.8rem; padding-bottom:.3rem; }
+        .theme-switch-wrap { margin:.55rem 0 .2rem; }
+        .nav-link { padding-top:.55rem; padding-bottom:.55rem; }
+        .container { padding-left:.9rem; padding-right:.9rem; }
+        .hero{padding-top:4.4rem; padding-bottom:1.4rem;}
+        .panel{padding:1.2rem;}
+        h1 { font-size:clamp(1.8rem,10vw,2.35rem); }
+        .product-top { height:112px; }
+        .icon-ball { width:56px; height:56px; font-size:1.35rem; }
+        .pb-5 { padding-bottom:2.4rem !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html"><img src="Rz.png" alt="RuqyaTz" width="36" style="border-radius:50%" /><span>RUQYATZ</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="ruqya.html">Ruqya</a></li>
+            <li class="nav-item"><a class="nav-link" href="hicama.html">Hicama</a></li>
+            <li class="nav-item"><a class="nav-link" href="masaj.html">Masaj</a></li>
+            <li class="nav-item"><a class="nav-link active" href="mehsul.html">Mehsul</a></li>
+          </ul>
+          <div class="form-check form-switch theme-switch-wrap">
+            <input class="form-check-input" type="checkbox" id="themeSwitch" />
+            <label class="form-check-label small" for="themeSwitch">Dark</label>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="panel">
+            <div class="kicker"><i class="bi bi-gem"></i> Signature Selection</div>
+            <h1>Ruqya mehsullari</h1>
+            <p class="muted mb-0">Secilmis mehsullar bir yerde: keyfiyyetli secim, sade sifaris prosesi, birbaSa WhatsApp desteyi.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="pb-5">
+        <div class="container">
+          <h2 class="mb-3">Vitrin</h2>
+          <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4 mb-4">
+            <div class="col">
+              <article class="product h-100">
+                <div class="product-top"><div class="icon-ball"><i class="bi bi-droplet-half"></i></div></div>
+                <div class="p-3">
+                  <h3 class="h5">Qara zirə yagi</h3>
+                  <p class="muted small">Gundelik istifade ucun premium secim.</p>
+                  <div class="price mb-2">18 AZN</div>
+                  <a class="btn btn-prem w-100" target="_blank" href="https://wa.me/994555027556?text=Salam%20Qara%20zire%20yagi%20sifaris%20etmek%20isteyirem.">Sifaris et</a>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="product h-100">
+                <div class="product-top"><div class="icon-ball"><i class="bi bi-cup-hot"></i></div></div>
+                <div class="p-3">
+                  <h3 class="h5">Bitki cayi paketi</h3>
+                  <p class="muted small">Rahatliq ve balans ucun yigilmis qarisiq.</p>
+                  <div class="price mb-2">12 AZN</div>
+                  <a class="btn btn-prem w-100" target="_blank" href="https://wa.me/994555027556?text=Salam%20Bitki%20cayi%20paketi%20sifaris%20etmek%20isteyirem.">Sifaris et</a>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="product h-100">
+                <div class="product-top"><div class="icon-ball"><i class="bi bi-moon-stars"></i></div></div>
+                <div class="p-3">
+                  <h3 class="h5">Ruhani destek seti</h3>
+                  <p class="muted small">Evde istifade ucun mini paket.</p>
+                  <div class="price mb-2">25 AZN</div>
+                  <a class="btn btn-prem w-100" target="_blank" href="https://wa.me/994555027556?text=Salam%20Ruhani%20destek%20seti%20sifaris%20etmek%20isteyirem.">Sifaris et</a>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="product h-100">
+                <div class="product-top"><div class="icon-ball"><i class="bi bi-box-seam"></i></div></div>
+                <div class="p-3">
+                  <h3 class="h5">Premium combo</h3>
+                  <p class="muted small">Secilmis mehsullardan tam paket.</p>
+                  <div class="price mb-2">49 AZN</div>
+                  <a class="btn btn-prem w-100" target="_blank" href="https://wa.me/994555027556?text=Salam%20Premium%20combo%20sifaris%20etmek%20isteyirem.">Sifaris et</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="faq p-3">
+            <h2 class="h4 mb-2">Sifaris qaydasi</h2>
+            <p class="muted mb-0">Mehsulu sec, duymeye bas, WhatsApp-da ad ve unvani yaz. Tesdiqden sonra catdirilma melumati gonderilecek.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const themeSwitch = document.getElementById("themeSwitch");
+        const savedTheme = localStorage.getItem("themeMode");
+        if (savedTheme === "dark") {
+          document.body.classList.add("dark-mode");
+          if (themeSwitch) themeSwitch.checked = true;
+        }
+        if (themeSwitch) {
+          themeSwitch.addEventListener("change", function () {
+            document.body.classList.toggle("dark-mode", this.checked);
+            localStorage.setItem("themeMode", this.checked ? "dark" : "light");
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

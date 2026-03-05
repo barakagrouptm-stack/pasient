@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RuqyaTz | Premium Ruqya</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <style>
+      :root {
+        --ink: #071b16;
+        --ink-soft: #123c32;
+        --bg: #f4fbf7;
+        --card: #ffffff;
+        --brand: #0f5f4a;
+        --brand-2: #1e8a68;
+        --gold: #caa46a;
+        --line: rgba(15, 95, 74, 0.2);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Manrope", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 10% 0%, rgba(30, 138, 104, 0.2), transparent 32%),
+          radial-gradient(circle at 95% 10%, rgba(202, 164, 106, 0.23), transparent 36%),
+          linear-gradient(180deg, #fafffd 0%, var(--bg) 100%);
+      }
+
+      .noise-overlay {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.25;
+        background-image: radial-gradient(rgba(7, 27, 22, 0.11) 0.55px, transparent 0.55px);
+        background-size: 3px 3px;
+        z-index: 0;
+      }
+
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(9px);
+        background: rgba(7, 27, 22, 0.84) !important;
+        border-bottom: 1px solid rgba(202, 164, 106, 0.35);
+      }
+
+      .navbar-brand {
+        font-family: "Cinzel", serif;
+        letter-spacing: 0.08em;
+      }
+      .theme-switch-wrap {
+        color: #e6efe9;
+        margin-left: 0.9rem;
+      }
+      .theme-switch-wrap .form-check-input {
+        cursor: pointer;
+      }
+
+      .hero {
+        position: relative;
+        z-index: 1;
+        padding: 5.5rem 0 2rem;
+      }
+
+      .hero-panel {
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        padding: 2.4rem 2rem;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(244, 251, 247, 0.95));
+        box-shadow: 0 22px 45px rgba(7, 27, 22, 0.12);
+      }
+
+      .hero-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--brand-2);
+        margin-bottom: 0.8rem;
+      }
+
+      .hero h1 {
+        margin: 0 0 0.75rem;
+        font-family: "Cinzel", serif;
+        font-size: clamp(2.1rem, 5vw, 3.4rem);
+        line-height: 1.15;
+      }
+
+      .hero p {
+        max-width: 64ch;
+        margin-bottom: 1.2rem;
+        color: #3a554d;
+      }
+
+      .metric-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-top: 1.2rem;
+      }
+
+      .metric-pill {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 0.55rem 0.95rem;
+        font-size: 0.9rem;
+        background: rgba(255, 255, 255, 0.65);
+      }
+
+      .section-title {
+        font-family: "Cinzel", serif;
+        font-size: clamp(1.55rem, 3vw, 2.2rem);
+        margin: 0;
+      }
+
+      .section-sub {
+        color: #4f6a62;
+        margin-top: 0.45rem;
+      }
+
+      .healer-grid {
+        position: relative;
+        z-index: 1;
+        padding: 1.2rem 0 5rem;
+      }
+
+      .healer-card {
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        background: linear-gradient(170deg, #ffffff, #f4fbf8);
+        box-shadow: 0 20px 35px rgba(7, 27, 22, 0.1);
+        overflow: hidden;
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+      }
+
+      .healer-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 26px 48px rgba(7, 27, 22, 0.15);
+      }
+
+      .card-top {
+        position: relative;
+        padding: 1.2rem 1.2rem 0;
+        text-align: center;
+      }
+
+      .avatar-shell {
+        position: relative;
+        width: 215px;
+        height: 215px;
+        margin: 0 auto 0.75rem;
+      }
+
+      .avatar-shell img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 6px solid #ffffff;
+        box-shadow: 0 8px 26px rgba(15, 95, 74, 0.24);
+      }
+
+      .avatar-shell::before,
+      .avatar-shell::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        border: 1px dashed rgba(30, 138, 104, 0.45);
+        inset: -10px;
+        animation: spinSlow 14s linear infinite;
+      }
+
+      .avatar-shell::after {
+        inset: -22px;
+        border-color: rgba(202, 164, 106, 0.48);
+        animation-direction: reverse;
+        animation-duration: 18s;
+      }
+
+      .badge-status {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.95rem;
+        border-radius: 999px;
+        padding: 0.25rem 0.65rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #fff;
+        background: linear-gradient(120deg, #0f5f4a, #1ea171);
+      }
+
+      .price-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        border-radius: 999px;
+        padding: 0.42rem 0.9rem;
+        color: var(--brand);
+        background: rgba(202, 164, 106, 0.17);
+        border: 1px solid rgba(202, 164, 106, 0.5);
+        font-weight: 600;
+        margin-top: 0.5rem;
+      }
+
+      .card-body {
+        padding: 0.85rem 1.2rem 1.4rem;
+      }
+
+      .card-title {
+        font-size: 1.25rem;
+        margin-bottom: 0.4rem;
+      }
+
+      .card-copy {
+        color: #46645b;
+        font-size: 0.95rem;
+      }
+
+      .btn-premium {
+        border: 1px solid transparent;
+        border-radius: 14px;
+        padding: 0.7rem 0.95rem;
+        font-weight: 600;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .btn-premium:hover {
+        transform: translateY(-2px);
+        border-color: #c0c0c0;
+        box-shadow: 0 0 0 2px rgba(192, 192, 192, 0.36);
+      }
+
+      .btn-main {
+        color: #fff;
+        background: linear-gradient(120deg, #0f5f4a, #1e8a68);
+        box-shadow: 0 11px 22px rgba(15, 95, 74, 0.25);
+      }
+
+      .btn-wa {
+        color: #fff;
+        background: linear-gradient(120deg, #1eb05c, #22cf70);
+        box-shadow: 0 11px 22px rgba(27, 142, 76, 0.24);
+      }
+
+      .feature-band {
+        margin-top: 0.8rem;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.78);
+        padding: 1rem;
+      }
+
+      .feature-band .feature {
+        font-size: 0.9rem;
+        color: #34574c;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.55s ease, transform 0.55s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      body.dark-mode {
+        --ink: #e5f5ef;
+        --ink-soft: #c2dcd3;
+        --bg: #07120f;
+        --line: rgba(147, 197, 179, 0.3);
+        background:
+          radial-gradient(circle at 10% 0%, rgba(30, 138, 104, 0.16), transparent 32%),
+          radial-gradient(circle at 95% 10%, rgba(202, 164, 106, 0.16), transparent 36%),
+          linear-gradient(180deg, #050b09 0%, var(--bg) 100%);
+      }
+      body.dark-mode .navbar {
+        background: rgba(3, 9, 7, 0.92) !important;
+      }
+      body.dark-mode .hero-panel,
+      body.dark-mode .healer-card,
+      body.dark-mode .feature-band,
+      body.dark-mode .metric-pill,
+      body.dark-mode .price-chip {
+        background: linear-gradient(160deg, rgba(14, 28, 23, 0.96), rgba(10, 20, 16, 0.96));
+      }
+      body.dark-mode .hero p,
+      body.dark-mode .section-sub,
+      body.dark-mode .card-copy,
+      body.dark-mode .feature-band .feature {
+        color: #c2dcd3;
+      }
+
+      @keyframes spinSlow {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (max-width: 767px) {
+        .navbar-collapse {
+          padding-top: 0.8rem;
+          padding-bottom: 0.3rem;
+        }
+        .theme-switch-wrap {
+          margin: 0.55rem 0 0.2rem;
+        }
+        .nav-link {
+          padding-top: 0.55rem;
+          padding-bottom: 0.55rem;
+        }
+        .container {
+          padding-left: 0.9rem;
+          padding-right: 0.9rem;
+        }
+        .hero {
+          padding-top: 4.3rem;
+          padding-bottom: 1.4rem;
+        }
+
+        .hero-panel {
+          padding: 1.5rem 1.1rem;
+        }
+        .hero h1 {
+          font-size: clamp(1.8rem, 10vw, 2.35rem);
+        }
+        .metric-row {
+          gap: 0.5rem;
+        }
+        .metric-pill {
+          width: 100%;
+          text-align: center;
+        }
+
+        .avatar-shell {
+          width: 170px;
+          height: 170px;
+        }
+        .badge-status {
+          position: static;
+          display: inline-flex;
+          margin-bottom: 0.65rem;
+        }
+        .card-body .btn-premium {
+          width: 100%;
+        }
+        .healer-grid {
+          padding-bottom: 2.4rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="noise-overlay"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <img src="Rz.png" alt="RuqyaTz" width="36" style="border-radius: 50%" />
+          <span>RUQYATZ</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link active" href="ruqya.html">Ruqya</a></li>
+            <li class="nav-item"><a class="nav-link" href="hicama.html">Hicama</a></li>
+            <li class="nav-item"><a class="nav-link" href="masaj.html">Masaj</a></li>
+            <li class="nav-item"><a class="nav-link" href="mehsul.html">Mehsul</a></li>
+          </ul>
+          <div class="form-check form-switch theme-switch-wrap">
+            <input class="form-check-input" type="checkbox" id="themeSwitch" />
+            <label class="form-check-label small" for="themeSwitch">Dark</label>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="hero-panel reveal">
+            <div class="hero-kicker"><i class="bi bi-gem"></i> Private Wellness Collection</div>
+            <h1>Ruqya proqrami premium seviyyede</h1>
+            <p>
+              Burada seanslar hem ruhani destek, hem de komfort seviyyeli xidmet prinsipleri ile kecirilir.
+              Seansdan once qisa konsultasiya, seans zamani sakit format, sonra da desteye davam.
+            </p>
+            <div class="metric-row">
+              <span class="metric-pill"><i class="bi bi-shield-check"></i> 100% mexfiliq</span>
+              <span class="metric-pill"><i class="bi bi-clock-history"></i> Esnek vaxt secimi</span>
+              <span class="metric-pill"><i class="bi bi-stars"></i> Premium servis</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="healer-grid">
+        <div class="container">
+          <div class="mb-4 reveal">
+            <h2 class="section-title">Ruqya ustalari</h2>
+            <p class="section-sub">Her ustad ucun elaqe, qiymet ve format ayrica gosterilib.</p>
+          </div>
+
+          <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+            <div class="col reveal">
+              <article class="healer-card h-100">
+                <div class="card-top">
+                  <span class="badge-status">Top Choice</span>
+                  <div class="avatar-shell">
+                    <img src="photo_2026-03-04_10-43-25.jpg" alt="Ruqyaci Ilkin" />
+                  </div>
+                  <h3 class="card-title">Ruqyaci Ilkin</h3>
+                  <span class="price-chip"><i class="bi bi-cash-coin"></i> 30 AZN</span>
+                </div>
+                <div class="card-body text-center">
+                  <p class="card-copy">Klassik seans formatinda sakit ve sistemli is aparilir.</p>
+                  <div class="d-grid gap-2 mt-3">
+                    <a href="https://www.tiktok.com/messages?lang=ru-RU" class="btn btn-premium btn-main"><i class="bi bi-chat-dots"></i> Elaqe</a>
+                    <a class="btn btn-premium btn-wa" target="_blank" href="https://wa.me/994706685059?text=Salam%20Ruqya%20seansina%20yazilmaq%20isteyirem.%20Mumkundur?"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col reveal">
+              <article class="healer-card h-100">
+                <div class="card-top">
+                  <span class="badge-status">Fast Booking</span>
+                  <div class="avatar-shell">
+                    <img src="af2b5dc38f13143810317f7a97e0dc45~tplv-tiktokx-cropcenter_1080_1080.jpeg" alt="Ruqyaci Ali" />
+                  </div>
+                  <h3 class="card-title">Ruqyaci Ali</h3>
+                  <span class="price-chip"><i class="bi bi-cash-coin"></i> 13 AZN</span>
+                </div>
+                <div class="card-body text-center">
+                  <p class="card-copy">Qisa konsultasiya + seans modeli ile daha cevik qebul.</p>
+                  <div class="d-grid gap-2 mt-3">
+                    <a href="https://www.tiktok.com/messages?lang=ru-RU" class="btn btn-premium btn-main"><i class="bi bi-chat-dots"></i> Elaqe</a>
+                    <a class="btn btn-premium btn-wa" target="_blank" href="https://wa.me/994555880052?text=Salam%20Ruqya%20seansina%20yazilmaq%20isteyirem.%20Mumkundur?"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col reveal">
+              <article class="healer-card h-100">
+                <div class="card-top">
+                  <span class="badge-status">VIP Signature</span>
+                  <div class="avatar-shell">
+                    <img src="logman (2).jpg" alt="Premium Ruqyaci Logman" />
+                  </div>
+                  <h3 class="card-title">Premium Ruqyaci Logman</h3>
+                  <span class="price-chip"><i class="bi bi-cash-coin"></i> 500 USD</span>
+                </div>
+                <div class="card-body text-center">
+                  <p class="card-copy">Individual VIP format: tam fokus, private seans ve premium servis.</p>
+                  <div class="d-grid gap-2 mt-3">
+                    <a href="logan.mp4" class="btn btn-premium btn-main"><i class="bi bi-info-circle"></i> Haqqinda</a>
+                    <a class="btn btn-premium btn-wa" target="_blank" href="https://wa.me/994707361996?text=Salam%20Ruqya%20seansina%20yazilmaq%20isteyirem.%20Mumkundur?"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="feature-band reveal mt-4">
+            <div class="row g-3 text-center">
+              <div class="col-12 col-md-4 feature"><i class="bi bi-person-check"></i> Seansdan once qisa yoxlama</div>
+              <div class="col-12 col-md-4 feature"><i class="bi bi-moon-stars"></i> Sakit ve rahat atmosfer</div>
+              <div class="col-12 col-md-4 feature"><i class="bi bi-headset"></i> Seansdan sonra destek</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const themeSwitch = document.getElementById("themeSwitch");
+        const savedTheme = localStorage.getItem("themeMode");
+        if (savedTheme === "dark") {
+          document.body.classList.add("dark-mode");
+          if (themeSwitch) themeSwitch.checked = true;
+        }
+        if (themeSwitch) {
+          themeSwitch.addEventListener("change", function () {
+            document.body.classList.toggle("dark-mode", this.checked);
+            localStorage.setItem("themeMode", this.checked ? "dark" : "light");
+          });
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+
+        document.querySelectorAll(".reveal").forEach((node) => observer.observe(node));
+      });
+    </script>
+  </body>
+</html>
